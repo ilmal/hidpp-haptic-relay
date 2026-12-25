@@ -1,0 +1,13 @@
+[Unit]
+Description=hidpp-haptic-relay: gamepad rumble to Logitech mouse haptics
+After=pipewire.service bluetooth.service
+
+[Service]
+ExecStart=__PYTHON__ %h/.local/bin/hidpp-haptic-relay.py
+Environment=RUMBLE_WAVEFORM=knock
+Environment=RUMBLE_MIN_INTERVAL_S=0.15
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
